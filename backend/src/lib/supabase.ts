@@ -17,7 +17,7 @@ export const supabaseAdmin = createClient(
   {
     auth: { autoRefreshToken: false, persistSession: false },
     realtime: {
-      transport: WebSocket as unknown as typeof WebSocket,
+      transport: WebSocket as any,
     },
   }
 );

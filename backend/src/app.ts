@@ -35,11 +35,11 @@ app.use(
 );
 
 app.use(
-  pinoHttp({
+  (pinoHttp as any)({
     logger,
     serializers: {
-      req: (req) => ({ method: req.method, url: req.url?.split("?")[0] }),
-      res: (res) => ({ statusCode: res.statusCode }),
+      req: (req: any) => ({ method: req.method, url: req.url?.split("?")[0] }),
+      res: (res: any) => ({ statusCode: res.statusCode }),
     },
   })
 );
